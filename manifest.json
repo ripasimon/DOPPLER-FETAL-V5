@@ -1,0 +1,38 @@
+{
+  "id": "./index.html",
+  "name": "Doppler Fetal — Suite Clínica MMF (IG-21st · FMF · ISUOG)",
+  "short_name": "Doppler Fetal",
+  "description": "Estación clínica obstétrica offline con datación OB Wheel + ACOG 700, biometría INTERGROWTH-21st / FMF / Hadlock, Doppler fetoplacentario y estadificación RCF ISUOG.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#061326",
+  "theme_color": "#061326",
+  "lang": "es-PE",
+  "dir": "ltr",
+  "categories": [
+    "medical",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

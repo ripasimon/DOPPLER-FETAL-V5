@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Doppler Fetal — Suite Clínica MMF (INTERGROWTH-21st · FMF · ISUOG)</title>
+<style>
+  :root {
+    --bg: #edf1f7;
+    --surface: #ffffff;
+    --surface-soft: #f8fafc;
+    --sidebar-bg: #061326;
+    --sidebar-hover: #102645;
+    --navy-900: #0b1f3a;
+    --navy-800: #163761;
+    --navy-100: #e8eff8;
+    --gold-500: #c09172;
+    --gold-600: #9f7054;
+    --gold-100: #f8f1ec;
+    --gold-200: #ebd8cb;
+
+    --ink-900: #0f172a;
+    --ink-700: #334155;
+    --ink-500: #64748b;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+
+    --ok-bg: #ecfdf5; --ok-bd: #a7f3d0; --ok-tx: #065f46; --ok-dot: #10b981;
+    --warn-bg: #fffbeb; --warn-bd: #fde68a; --warn-tx: #92400e; --warn-dot: #f59e0b;
+    --danger-bg: #fef2f2; --danger-bd: #fecaca; --danger-tx: #991b1b; --danger-dot: #ef4444;
+
+    --r-xl: 16px; --r-lg: 12px; --r-md: 9px; --r-sm: 7px;
+    --shadow: 0 8px 24px -6px rgba(7, 20, 38, 0.08), 0 2px 6px -2px rgba(7, 20, 38, 0.04);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink-900);
+    font-size: 13.5px;
+    line-height: 1.48;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* =========================================================================
+     DUAL-PLATFORM ARCHITECTURE:
+     - WINDOWS / DESKTOP (>= 960px): 3-Pane Clinical Workstation
+     - ANDROID / MOBILE (< 960px): Native App Shell with Fixed Bottom Nav
+     ========================================================================= */
+  .workstation {
+    display: grid;
+    grid-template-columns: 238px minmax(0, 1fr) 334px;
+    min-height: 100vh;
+  }
+
+  /* LEFT SIDEBAR (Windows / Desktop) */
+  .sidebar {
+    background: linear-gradient(180deg, var(--sidebar-bg) 0%, #0b1f3a 100%);
+    color: #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(192, 145, 114, 0.28);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 18px 14px;
+    z-index: 30;
+  }
+  .sb-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 2px 4px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 14px;
+  }
+  .sb-logo {
+    width: 44px; height: 44px;
+    border-radius: 11px;
+    border: 1.5px solid var(--gold-500);
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+  }
+  .sb-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sb-title { font-size: 15.5px; font-weight: 800; color: #ffffff; letter-spacing: -0.2px; line-height: 1.15; }
+  .sb-sub { font-size: 10px; color: var(--gold-500); font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; margin-top: 2px; }
+
+  .sb-nav { display: flex; flex-direction: column; gap: 5px; flex: 1; }
+  .sb-item {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; text-align: left;
+    background: transparent; border: 1px solid transparent;
+    color: #cbd5e1; font-family: inherit; font-size: 12.5px; font-weight: 600;
+    padding: 10px 12px; border-radius: 9px; cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .sb-item:hover { background: var(--sidebar-hover); color: #ffffff; }
+  .sb-item.active {
+    background: rgba(192, 145, 114, 0.18);
+    border-color: rgba(192, 145, 114, 0.45);
+    color: #ffffff;
+  }
+  .sb-num {
+    width: 22px; height: 22px; border-radius: 6px;
+    background: rgba(255,255,255,0.1); color: #ffffff;
+    font-size: 10.5px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .sb-item.active .sb-num { background: var(--gold-500); color: #061326; }
+
+  .sb-actions {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 12px;
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .sb-btn {
+    width: 100%; padding: 8.5px 11px; border-radius: 8px;
+    font-family: inherit; font-size: 12px; font-weight: 600;
+    cursor: pointer; border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.07); color: #ffffff;
+    transition: all 0.15s ease;
+  }
+  .sb-btn:hover { background: rgba(255,255,255,0.16); }
+  .sb-btn.gold { background: var(--gold-500); border-color: var(--gold-500); color: #061326; font-weight: 700; }
+  .sb-btn.gold:hover { background: #cfa386; }
+  .sb-btn.light { background: #ffffff; color: var(--navy-900); border-color: #ffffff; }
+  .sb-btn.light:hover { background: #f1f5f9; }
+
+  /* MOBILE HEADER & BOTTOM NAV */
+  .mobile-header, .mobile-nav { display: none; }
+
+  /* CENTER WORKSPACE */
+  .workspace { padding: 20px 22px 42px; min-width: 0; }
+  .ws-head {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    margin-bottom: 16px;
+  }
+  .ws-head h2 { margin: 0; font-size: 18px; font-weight: 800; color: var(--navy-900); letter-spacing: -0.25px; }
+  .ws-head p { margin: 2px 0 0; font-size: 12px; color: var(--ink-500); }
+  .view-toggle { display: inline-flex; background: #dde4ee; padding: 3px; border-radius: 8px; gap: 3px; }
+  .vt-btn {
+    border: none; background: transparent; color: var(--ink-700);
+    font-family: inherit; font-size: 11.5px; font-weight: 600;
+    padding: 5px 11px; border-radius: 6px; cursor: pointer;
+  }
+  .vt-btn.active { background: #ffffff; color: var(--navy-900); box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+
+  .module-section { display: none; }
+  .module-section.active { display: block; }
+  .workspace.all-mode .module-section { display: block; }
+  .workspace.all-mode .module-section#sec-formulas { display: none; }
+  .workspace.all-mode .module-section#sec-formulas.active { display: block; }
+
+  /* RIGHT PERSISTENT LIVE MONITOR */
+  .monitor {
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    padding: 18px 16px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .mon-title {
+    font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px;
+    color: var(--ink-500); display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+  .mon-live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok-dot); display: inline-block; margin-right: 5px; }
+
+  .mon-stage {
+    border-radius: var(--r-lg);
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+  }
+  .mon-stage.ok { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-tx); }
+  .mon-stage.warn { background: var(--warn-bg); border-color: var(--warn-bd); color: var(--warn-tx); }
+  .mon-stage.danger { background: var(--danger-bg); border-color: var(--danger-bd); color: var(--danger-tx); }
+  .mon-stage-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; opacity: 0.8; }
+  .mon-stage-val { font-size: 15.5px; font-weight: 800; margin: 3px 0; line-height: 1.25; }
+  .mon-stage-sub { font-size: 11.5px; margin: 0; }
+
+  .mon-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .mon-kpi {
+    background: var(--surface-soft); border: 1px solid var(--border);
+    border-radius: var(--r-md); padding: 9px 10px;
+  }
+  .mon-kpi-l { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--ink-500); }
+  .mon-kpi-v { font-size: 15px; font-weight: 800; color: var(--navy-900); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .mon-kpi-s { font-size: 10.5px; color: var(--ink-500); margin-top: 1px; }
+
+  .audit-box {
+    border-radius: var(--r-md);
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    background: var(--surface-soft);
+    font-size: 11.5px;
+  }
+  .audit-box h6 { margin: 0 0 6px; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--navy-900); }
+  .audit-item { display: flex; gap: 6px; margin-bottom: 4px; align-items: flex-start; }
+  .audit-item:last-child { margin-bottom: 0; }
+  .dot-ok { color: var(--ok-dot); font-weight: 800; }
+  .dot-warn { color: var(--warn-dot); font-weight: 800; }
+  .dot-err { color: var(--danger-dot); font-weight: 800; }
+
+  /* CARDS & FORMS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    break-inside: avoid;
+  }
+  .card-h {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
+  }
+  .card-h h3 { margin: 0; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--navy-900); }
+  .card-h span.sub { font-size: 11.5px; color: var(--ink-500); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
+  @media (max-width: 760px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+  .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+  .field-lbl-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
+  .field label { font-size: 11.5px; font-weight: 600; color: var(--ink-700); }
+  .live-pill {
+    font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px;
+    display: none; font-variant-numeric: tabular-nums;
+  }
+  .live-pill.show { display: inline-block; }
+  .lp-ok { background: var(--ok-bg); color: var(--ok-tx); border: 1px solid var(--ok-bd); }
+  .lp-warn { background: var(--warn-bg); color: var(--warn-tx); border: 1px solid var(--warn-bd); }
+  .lp-danger { background: var(--danger-bg); color: var(--danger-tx); border: 1px solid var(--danger-bd); }
+
+  .field input, .field select {
+    padding: 9px 11px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-sm);
+    font-size: 13.5px; font-family: inherit; color: var(--ink-900); background: #ffffff;
+  }
+  .field input::placeholder {
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .field input:focus, .field select:focus {
+    outline: none; border-color: var(--navy-800); box-shadow: 0 0 0 3px rgba(22, 55, 97, 0.12);
+  }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  .btn-sm {
+    background: var(--surface-soft); color: var(--navy-900);
+    border: 1px solid var(--border-strong); border-radius: 7px;
+    padding: 5px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+  }
+  .btn-sm:hover { background: var(--navy-100); border-color: var(--navy-800); }
+
+  /* OB Wheel boxes */
+  .obw-box {
+    border: 1px solid var(--border); border-radius: var(--r-lg);
+    padding: 12px 13px; background: var(--surface-soft);
+  }
+  .obw-box.active-src { border-color: var(--navy-800); background: var(--navy-100); }
+  .obw-box h5 { margin: 0 0 8px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.45px; color: var(--navy-900); display: flex; justify-content: space-between; }
+  .obw-tag { font-size: 10px; color: var(--gold-600); background: var(--gold-100); padding: 1px 6px; border-radius: 999px; text-transform: none; }
+
+  .ms-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; }
+  @media (max-width: 760px) { .ms-grid { grid-template-columns: repeat(2, 1fr); } }
+  .ms { background: #fff; border: 1px solid var(--border); border-top: 3px solid var(--gold-500); border-radius: var(--r-md); padding: 8px; text-align: center; }
+  .ms.edd { border-top-color: var(--navy-900); background: var(--navy-100); }
+  .ms-l { font-size: 10px; font-weight: 700; color: var(--ink-500); text-transform: uppercase; }
+  .ms-v { font-size: 13px; font-weight: 800; color: var(--navy-900); margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+  .tm-bar {
+    display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: end;
+    background: var(--gold-100); border: 1px solid var(--gold-200);
+    border-radius: var(--r-md); padding: 11px 13px; margin-top: 12px;
+  }
+  @media (max-width: 680px) { .tm-bar { grid-template-columns: 1fr; } }
+
+  .acog-bar {
+    margin-top: 12px; padding: 10px 13px; border-radius: var(--r-md); font-size: 12px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+  .acog-bar.redate { background: var(--warn-bg); border: 1px solid var(--warn-bd); color: var(--warn-tx); }
+  .acog-bar.keep { background: var(--ok-bg); border: 1px solid var(--ok-bd); color: var(--ok-tx); }
+
+  /* Results Table */
+  .table-scroll { overflow-x: auto; }
+  table.res { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  table.res th {
+    background: var(--navy-900); color: #ffffff; text-align: left;
+    padding: 9px 9px; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.4px;
+  }
+  table.res td { padding: 8.5px 9px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  table.res tr:nth-child(even) td { background: #fafcff; }
+  table.res tr.abn td { font-weight: 700; }
+  .num { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+  .badge { display: inline-block; padding: 2.5px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .b-ok { background: var(--ok-bg); color: var(--ok-tx); border: 1px solid var(--ok-bd); }
+  .b-warn { background: var(--warn-bg); color: var(--warn-tx); border: 1px solid var(--warn-bd); }
+  .b-danger { background: var(--danger-bg); color: var(--danger-tx); border: 1px solid var(--danger-bd); }
+
+  .conclusion-box {
+    border: 1px solid var(--border-strong); border-left: 4px solid var(--navy-900);
+    border-radius: var(--r-md); padding: 13px 15px; background: #fff;
+    min-height: 110px; white-space: pre-wrap; font-size: 13px; line-height: 1.55;
+  }
+  .conclusion-box:focus { outline: none; border-color: var(--gold-500); }
+
+  .formula-card {
+    border: 1px solid var(--border); border-left: 4px solid var(--gold-500);
+    border-radius: var(--r-md); padding: 13px 15px; margin-bottom: 11px; background: #fff;
+  }
+  .formula-card h4 { margin: 0 0 6px; font-size: 13px; color: var(--navy-900); }
+  .eq {
+    font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+    background: var(--surface-soft); border: 1px solid var(--border);
+    padding: 8px 11px; border-radius: var(--r-sm); font-size: 12.5px; margin: 5px 0; overflow-x: auto;
+  }
+  .live-eq { font-size: 12px; background: var(--gold-100); border: 1px solid var(--gold-200); padding: 6px 10px; border-radius: var(--r-sm); margin-top: 6px; }
+
+  .toast {
+    position: fixed; bottom: 76px; right: 20px; z-index: 99;
+    background: var(--sidebar-bg); color: #fff; border: 1px solid var(--gold-500);
+    padding: 10px 15px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
+    opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.2s ease;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  .print-only { display: none; }
+
+  /* =========================================================================
+     ANDROID / MOBILE RESPONSIVE MODE (< 960px)
+     ========================================================================= */
+  @media (max-width: 960px) {
+    .workstation { display: block; }
+    .sidebar, .monitor { display: none; }
+    .mobile-header {
+      display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 40;
+      background: linear-gradient(135deg, var(--sidebar-bg) 0%, var(--navy-900) 100%);
+      color: #fff; padding: 10px 14px; border-bottom: 2px solid var(--gold-500);
+    }
+    .mh-left { display: flex; align-items: center; gap: 10px; }
+    .mh-title { font-size: 15px; font-weight: 800; line-height: 1.1; }
+    .mh-sub { font-size: 10.5px; color: #cbd5e1; }
+    .mh-pill {
+      background: rgba(192, 145, 114, 0.25); border: 1px solid var(--gold-500);
+      color: #fff; font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .workspace { padding: 14px 12px 86px; }
+    .view-toggle { display: none; }
+
+    .mobile-nav {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      background: #ffffff; border-top: 1px solid var(--border-strong);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 14px rgba(7, 20, 38, 0.08);
+    }
+    .mn-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      background: transparent; border: none; color: var(--ink-500);
+      font-family: inherit; font-size: 10px; font-weight: 700; padding: 4px 2px; cursor: pointer;
+    }
+    .mn-btn.active { color: var(--navy-900); }
+    .mn-dot {
+      width: 24px; height: 24px; border-radius: 7px;
+      background: var(--surface-soft); color: var(--ink-700);
+      display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800;
+    }
+    .mn-btn.active .mn-dot { background: var(--navy-900); color: #ffffff; }
+  }
+
+  /* =========================================================================
+     IMPRESION A4 — LASER MONOCROMATICO 100% ESCALA
+     ========================================================================= */
+  @media print {
+    @page { size: A4 portrait; margin: 10mm 11mm; }
+    body { background: #fff; color: #000; font-size: 10pt; }
+    .sidebar, .monitor, .mobile-header, .mobile-nav, .no-print, .tm-bar, .toast, .view-toggle, .live-pill { display: none !important; }
+    .workstation { display: block; }
+    .workspace { padding: 0; }
+    .module-section { display: block !important; }
+    .module-section#sec-formulas { display: none !important; }
+    .module-section#sec-formulas.print-include { display: block !important; page-break-before: always; }
+    .print-only { display: block !important; }
+    .card { border: 1px solid #333; border-radius: 4px; padding: 8px 10px; margin-bottom: 8px; box-shadow: none; }
+    table.res th { background: #e5e7eb !important; color: #000 !important; border-bottom: 1.5px solid #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    table.res td { padding: 4px 6px; border-bottom: 0.5px solid #ccc; }
+    .badge { background: #fff !important; color: #000 !important; border: 1px solid #000 !important; }
+    .field input, .field select { border: none; border-bottom: 1px solid #666; border-radius: 0; padding: 2px 3px; font-size: 9.5pt; }
+  }
+</style>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#061326">
+<meta name="description" content="Doppler Fetal — Estación clínica MMF offline basada en INTERGROWTH-21st, FMF e ISUOG.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Doppler Fetal">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+</head>
+<body>
+
+  <!-- MOBILE HEADER (Android) -->
+  <header class="mobile-header no-print">
+    <div class="mh-left">
+      <div class="sb-logo" style="width:36px;height:36px;">
+        <img src="data:image/jpeg;base64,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" alt="Doppler Fetal">
+      </div>
+      <div>
+        <div class="mh-title">Doppler Fetal</div>
+        <div class="mh-sub" id="mhGaSub">EG: — · RCF: Pendiente</div>
+      </div>
+    </div>
+    <button class="mh-pill" onclick="printReport(false)">Imprimir A4</button>
+  </header>
+
+  <div class="workstation">
+
+    <!-- LEFT SIDEBAR (Windows / Desktop) -->
+    <aside class="sidebar no-print">
+      <div class="sb-brand">
+        <div class="sb-logo">
+          <img src="data:image/jpeg;base64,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" alt="Doppler Fetal">
+        </div>
+        <div>
+          <div class="sb-title">Doppler Fetal</div>
+          <div class="sb-sub">IG-21st · FMF · ISUOG</div>
+        </div>
+      </div>
+
+      <nav class="sb-nav">
+        <button class="sb-item active" data-sec="sec-dating" onclick="goSection('sec-dating')"><span class="sb-num">1</span> Datación &amp; OB Wheel</button>
+        <button class="sb-item" data-sec="sec-biometry" onclick="goSection('sec-biometry')"><span class="sb-num">2</span> Biometría &amp; PFE</button>
+        <button class="sb-item" data-sec="sec-doppler" onclick="goSection('sec-doppler')"><span class="sb-num">3</span> Flujometría Doppler</button>
+        <button class="sb-item" data-sec="sec-report" onclick="goSection('sec-report')"><span class="sb-num">4</span> Informe &amp; Curvas</button>
+        <button class="sb-item" data-sec="sec-formulas" onclick="goSection('sec-formulas')"><span class="sb-num">Σ</span> Fórmulas &amp; Auditoría</button>
+      </nav>
+
+      <div class="sb-actions">
+        <button id="btnInstallPwa" class="sb-btn gold" style="display:none;" onclick="installPwa()">Instalar App</button>
+        <button class="sb-btn light" onclick="printReport(false)">Imprimir Informe A4</button>
+        <button class="sb-btn" onclick="printReport(true)">Imprimir + Fórmulas</button>
+        <button class="sb-btn" onclick="copySummary()">Copiar Resumen</button>
+        <button class="sb-btn" onclick="resetAll()">Nuevo Estudio</button>
+      </div>
+    </aside>
+
+    <!-- CENTER WORKSPACE -->
+    <main class="workspace" id="workspace">
+
+      <div class="print-only" style="border-bottom:2px solid #000; padding-bottom:6px; margin-bottom:10px;">
+        <div style="font-size:14pt; font-weight:800;">INFORME DE BIOMETRÍA Y DOPPLER FETAL</div>
+        <div style="font-size:9pt; color:#333;">Estándares: INTERGROWTH-21st · FMF (Nicolaides 2018 / Ciobanu 2019) · ISUOG / BCNatal · ACOG 700</div>
+      </div>
+
+      <div class="ws-head no-print">
+        <div>
+          <h2 id="wsTitle">1. Identificación y Datación Obstétrica</h2>
+          <p id="wsSub">Motor OB Wheel (FUM, Ciclo, Eco, CRL, FIV, Concepción, FPP) + Recalificación ACOG 700</p>
+        </div>
+        <div class="view-toggle">
+          <button class="vt-btn active" id="vtStep" onclick="setLayoutMode('step')">Por Módulos</button>
+          <button class="vt-btn" id="vtAll" onclick="setLayoutMode('all')">Vista Completa</button>
+        </div>
+      </div>
+
+      <!-- MODULE 1: DATING -->
+      <section id="sec-dating" class="module-section active">
+        <div class="card">
+          <div class="card-h">
+            <h3>Identificación y Edad Gestacional Activa</h3>
+            <span class="sub" id="gaDisplayBadge">EG: —</span>
+          </div>
+          <div class="grid-4">
+            <div class="field"><label for="ptName">Paciente</label><input type="text" id="ptName" placeholder="Apellidos y Nombres"></div>
+            <div class="field"><label for="ptId">DNI / Historia Clínica</label><input type="text" id="ptId" placeholder="N° HC o DNI"></div>
+            <div class="field"><label for="examDate">Fecha de Estudio</label><input type="date" id="examDate"></div>
+            <div class="field">
+              <label>EG Directa (20–42 sem)</label>
+              <div class="pair">
+                <input type="number" id="gaWeeks" min="20" max="42" placeholder="Sem">
+                <input type="number" id="gaDays" min="0" max="6" placeholder="Días">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h">
+            <h3>Motor de Datación (OB Wheel · ACOG 700)</h3>
+            <span class="sub" id="obwSourceBadge">Fuente: Manual</span>
+          </div>
+          <div class="grid-3">
+            <div class="obw-box" id="boxLmp">
+              <h5><span>FUM (LMP)</span><span class="obw-tag">Ciclo</span></h5>
+              <div class="field"><label for="obwLmp">Fecha Última Menstruación</label><input type="date" id="obwLmp" oninput="obwFromLmp()"></div>
+              <div class="field" style="margin-bottom:0;"><label for="obwCycle">Ciclo (21–45 d)</label><input type="number" id="obwCycle" min="21" max="45" value="28" oninput="obwFromLmp()"></div>
+            </div>
+            <div class="obw-box" id="boxUs">
+              <h5><span>Ecografía Previa</span><span class="obw-tag">Fecha + EG</span></h5>
+              <div class="field"><label for="obwUsDate">Fecha de Ecografía</label><input type="date" id="obwUsDate" oninput="obwFromUs()"></div>
+              <div class="pair">
+                <div class="field" style="margin-bottom:0;"><label for="obwUsW">Sem</label><input type="number" id="obwUsW" min="4" max="42" placeholder="Sem" oninput="obwFromUs()"></div>
+                <div class="field" style="margin-bottom:0;"><label for="obwUsD">Días</label><input type="number" id="obwUsD" min="0" max="6" placeholder="Días" oninput="obwFromUs()"></div>
+              </div>
+            </div>
+            <div class="obw-box" id="boxCrl">
+              <h5><span>LCN / CRL</span><span class="obw-tag">2–110 mm</span></h5>
+              <div class="pair">
+                <div class="field"><label for="obwCrlDate">Fecha Eco</label><input type="date" id="obwCrlDate" oninput="obwFromCrl()"></div>
+                <div class="field"><label for="obwCrlMm">CRL (mm)</label><input type="number" id="obwCrlMm" min="2" max="110" step="0.1" placeholder="mm" oninput="obwFromCrl()"></div>
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="obwCrlFormula">Fórmula CRL</label>
+                <select id="obwCrlFormula" onchange="obwFromCrl()">
+                  <option value="intergrowth">INTERGROWTH-21st (2014)</option>
+                  <option value="robinson">Robinson &amp; Fleming (FMF)</option>
+                  <option value="hadlock">Hadlock (1992) — ACOG</option>
+                </select>
+              </div>
+            </div>
+            <div class="obw-box" id="boxIvf">
+              <h5><span>FIV / Transferencia</span><span class="obw-tag">Embrión</span></h5>
+              <div class="field"><label for="obwIvfDate">Fecha Transferencia</label><input type="date" id="obwIvfDate" oninput="obwFromIvf()"></div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="obwIvfAge">Edad embrionaria</label>
+                <select id="obwIvfAge" onchange="obwFromIvf()">
+                  <option value="3">Día 3</option><option value="5" selected>Día 5 (Blastocisto)</option><option value="6">Día 6</option><option value="0">Día 0 (Punción)</option>
+                </select>
+              </div>
+            </div>
+            <div class="obw-box" id="boxConc">
+              <h5><span>Concepción</span><span class="obw-tag">+266 d</span></h5>
+              <div class="field" style="margin-bottom:0;"><label for="obwConcDate">Fecha Concepción</label><input type="date" id="obwConcDate" oninput="obwFromConc()"></div>
+            </div>
+            <div class="obw-box" id="boxEdd">
+              <h5><span>FPP / EDD Directa</span><span class="obw-tag">40+0 sem</span></h5>
+              <div class="field" style="margin-bottom:0;"><label for="obwEdd">Fecha Probable de Parto</label><input type="date" id="obwEdd" oninput="obwFromEdd()"></div>
+            </div>
+          </div>
+
+          <div class="ms-grid">
+            <div class="ms"><div class="ms-l">2° Trim (14+0)</div><div class="ms-v" id="msT2">—</div></div>
+            <div class="ms"><div class="ms-l">3° Trim (28+0)</div><div class="ms-v" id="msT3">—</div></div>
+            <div class="ms"><div class="ms-l">37+0 sem</div><div class="ms-v" id="ms37">—</div></div>
+            <div class="ms"><div class="ms-l">39+0 sem</div><div class="ms-v" id="ms39">—</div></div>
+            <div class="ms edd"><div class="ms-l">FPP (40+0)</div><div class="ms-v" id="msEdd">—</div></div>
+          </div>
+
+          <div class="tm-bar no-print">
+            <div class="field" style="margin-bottom:0;"><label for="tmDate"><strong>TimeMachine — Fecha</strong></label><input type="date" id="tmDate" oninput="tmFromDate()"></div>
+            <div style="text-align:center;font-weight:800;font-size:17px;padding-bottom:7px;">⟺</div>
+            <div>
+              <label style="font-size:11.5px;font-weight:700;color:var(--ink-700);display:block;margin-bottom:5px;">TimeMachine — EG objetivo</label>
+              <div class="pair">
+                <input type="number" id="tmW" min="0" max="44" placeholder="Sem" oninput="tmFromGa()">
+                <input type="number" id="tmD" min="0" max="6" placeholder="Días" oninput="tmFromGa()">
+              </div>
+            </div>
+          </div>
+
+          <div id="acogRedateBox" class="acog-bar" style="display:none;">
+            <div id="acogRedateText"></div>
+            <button type="button" class="btn-sm no-print" onclick="applyAcogChoice()">Aplicar criterio ACOG 700</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 2: BIOMETRY -->
+      <section id="sec-biometry" class="module-section">
+        <div class="card">
+          <div class="card-h">
+            <h3>Crecimiento Fetal (FMF 2018 · INTERGROWTH-21st · Hadlock)</h3>
+            <button type="button" class="btn-sm no-print" onclick="toggleBioCalc()">Calculadora Biométrica (Hadlock-4)</button>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <div class="field-lbl-row">
+                <label for="efw">Peso Fetal Estimado — PFE (g)</label>
+                <span class="live-pill" id="pillEfw"></span>
+              </div>
+              <input type="number" id="efw" min="200" max="6000" step="1" placeholder="Ingrese EG para ver rango p10–p90">
+            </div>
+            <div class="field">
+              <label for="efwModel">Estándar Principal para Estadificación RCF</label>
+              <select id="efwModel">
+                <option value="fmf">FMF (Nicolaides et al., UOG 2018)</option>
+                <option value="ig21">INTERGROWTH-21st (Stirnemann et al., UOG 2017)</option>
+                <option value="hadlock">Hadlock (1991)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <div class="field-lbl-row"><label for="acPct">Percentil Circunferencia Abdominal — CA (opc.)</label></div>
+              <input type="number" id="acPct" min="0" max="100" step="0.1" placeholder="Normal: p10 – p90">
+            </div>
+            <div class="field">
+              <div class="field-lbl-row"><label for="afi">Líquido Amniótico (ILA cm / Pozo mayor)</label></div>
+              <input type="text" id="afi" placeholder="ILA 5–24 cm | Pozo 2–8 cm">
+            </div>
+          </div>
+
+          <div id="bioCalcBox" style="display:none; background:var(--surface-soft); border:1px dashed var(--border-strong); border-radius:10px; padding:12px; margin-top:6px;" class="no-print">
+            <div style="font-size:11.5px; font-weight:700; color:var(--navy-900); margin-bottom:8px;">Biometría Fetal Hadlock-4 (ingrese en mm):</div>
+            <div class="grid-4">
+              <div class="field" style="margin-bottom:0;"><label for="bpd">DBP (mm)</label><input type="number" id="bpd" step="0.1" placeholder="mm" oninput="calcHadlock4()"></div>
+              <div class="field" style="margin-bottom:0;"><label for="hc">CC (mm)</label><input type="number" id="hc" step="0.1" placeholder="mm" oninput="calcHadlock4()"></div>
+              <div class="field" style="margin-bottom:0;"><label for="ac">CA (mm)</label><input type="number" id="ac" step="0.1" placeholder="mm" oninput="calcHadlock4()"></div>
+              <div class="field" style="margin-bottom:0;"><label for="fl">LF (mm)</label><input type="number" id="fl" step="0.1" placeholder="mm" oninput="calcHadlock4()"></div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:16px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border-strong);">
+            <label style="display:flex;align-items:center;gap:7px;font-size:12px;cursor:pointer;"><input type="checkbox" id="dropQuartiles"> Caída &gt; 2 cuartiles (&gt; 50 percentiles) en crecimiento</label>
+            <label style="display:flex;align-items:center;gap:7px;font-size:12px;cursor:pointer;"><input type="checkbox" id="cctgAbn"> cCTG alterado (STV &lt; 3 ms o desacel. recurrentes)</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 3: DOPPLER -->
+      <section id="sec-doppler" class="module-section">
+        <div class="card">
+          <div class="card-h">
+            <h3>Flujometría Doppler Fetoplacentaria</h3>
+            <span class="sub">Rangos de referencia automáticos según EG en casillas vacías</span>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <div class="field-lbl-row">
+                <label for="uaPi">IP Arteria Umbilical (AU)</label>
+                <span class="live-pill" id="pillUa"></span>
+              </div>
+              <input type="number" id="uaPi" step="0.01" min="0.2" max="5" placeholder="Ingrese EG para ver rango p50 / p95">
+            </div>
+            <div class="field">
+              <label for="uaFlow">Flujo Diastólico AU</label>
+              <select id="uaFlow">
+                <option value="positive">Positivo (Presente)</option>
+                <option value="aedv">Ausente (AEDV — Estadio II)</option>
+                <option value="redv">Reverso (REDV — Estadio III)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <div class="field-lbl-row">
+                <label for="mcaPi">IP Arteria Cerebral Media (ACM)</label>
+                <span class="live-pill" id="pillMca"></span>
+              </div>
+              <input type="number" id="mcaPi" step="0.01" min="0.3" max="5" placeholder="Ingrese EG para ver rango p5 / p50">
+            </div>
+            <div class="field">
+              <div class="field-lbl-row">
+                <label for="mcaPsv">VPS ACM (cm/s) — Tamizaje Anemia</label>
+                <span class="live-pill" id="pillPsv"></span>
+              </div>
+              <input type="number" id="mcaPsv" step="0.1" min="10" max="150" placeholder="Ingrese EG para ver p50 / 1.5 MoM">
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="field"><label for="utaR">IP Art. Uterina Der.</label><input type="number" id="utaR" step="0.01" min="0.2" max="5" placeholder="Opcional"></div>
+            <div class="field"><label for="utaL">IP Art. Uterina Izq.</label><input type="number" id="utaL" step="0.01" min="0.2" max="5" placeholder="Opcional"></div>
+            <div class="field">
+              <div class="field-lbl-row">
+                <label for="utaMean">IP Medio Art. Uterinas</label>
+                <span class="live-pill" id="pillUta"></span>
+              </div>
+              <input type="number" id="utaMean" step="0.01" min="0.2" max="5" placeholder="Auto o manual">
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field" style="margin-bottom:0;">
+              <div class="field-lbl-row">
+                <label for="dvPi">IP Ductus Venoso (opc.)</label>
+                <span class="live-pill" id="pillDv"></span>
+              </div>
+              <input type="number" id="dvPi" step="0.01" min="0.1" max="3" placeholder="Ingrese EG para ver rango p50 / p95">
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="dvWave">Onda-a Ductus Venoso</label>
+              <select id="dvWave">
+                <option value="positive">Positiva (Normal)</option>
+                <option value="absent">Ausente (Estadio III)</option>
+                <option value="reversed">Reversa (Estadio IV)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 4: REPORT & CHARTS -->
+      <section id="sec-report" class="module-section">
+        <div class="card">
+          <div class="card-h">
+            <h3>Resultados Bioestadísticos Comparativos (Mediana · MoM · Z-score · Percentil)</h3>
+            <span class="sub" id="refModelTag">Estándar activo: FMF 2018</span>
+          </div>
+          <div class="table-scroll">
+            <table class="res">
+              <thead>
+                <tr>
+                  <th>Parámetro</th><th>Valor</th><th>Mediana</th><th>Ref.</th><th>MoM</th><th>Z-score</th><th>Percentil</th><th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="resultsBody">
+                <tr><td colspan="8" style="text-align:center;color:var(--ink-500);">Ingrese Edad Gestacional y parámetros para visualizar resultados.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="card" style="margin-bottom:0; padding:14px;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--navy-900);margin-bottom:6px;">
+              <span>Curva PFE (FMF p3/p10/p50/p90 + IG-21st p50)</span>
+              <span id="chartEfwLabel" style="color:var(--ink-500);">—</span>
+            </div>
+            <svg id="svgEfw" style="width:100%;height:auto;display:block;" viewBox="0 0 460 220"></svg>
+          </div>
+          <div class="card" style="margin-bottom:0; padding:14px;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--navy-900);margin-bottom:6px;">
+              <span>Curva ICP (p5, p50, p95 — FMF / Baschat)</span>
+              <span id="chartCprLabel" style="color:var(--ink-500);">—</span>
+            </div>
+            <svg id="svgCpr" style="width:100%;height:auto;display:block;" viewBox="0 0 460 220"></svg>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h">
+            <h3>Conclusión Médica e Impresión Diagnóstica (Editable)</h3>
+            <button type="button" class="btn-sm no-print" onclick="regenerateConclusion()">Regenerar</button>
+          </div>
+          <div id="conclusionBox" class="conclusion-box" contenteditable="true" spellcheck="true"></div>
+        </div>
+
+        <div class="print-only" style="margin-top:14px; padding-top:8px; border-top:1px solid #000; font-size:9.5pt;">
+          <div><em>Nota clínica: Se recomienda realizar los controles ecográficos y Doppler evolutivos con el mismo especialista para garantizar la reproducibilidad de las mediciones.</em></div>
+          <div style="display:flex; justify-content:space-between; margin-top:16px;">
+            <span>Doppler Fetal — Suite Clínica MMF</span>
+            <span>Firma y Sello del Especialista: ______________________________</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 5: FORMULAS & AUDIT -->
+      <section id="sec-formulas" class="module-section">
+        <div class="card">
+          <div class="card-h">
+            <h3>Ecuaciones Bioestadísticas Verificadas (INTERGROWTH-21st · FMF · ISUOG)</h3>
+            <span class="sub">Auditoría matemática en vivo</span>
+          </div>
+
+          <div class="formula-card">
+            <h4>1. Peso Fetal Estimado — INTERGROWTH-21st (Stirnemann et al., UOG 2017)</h4>
+            <div class="eq">log<sub>10</sub>(Med<sub>IG21</sub>) = 1.1726477 + 0.06394188·EG + 0.000637277·EG<sup>2</sup> − 0.0000188835·EG<sup>3</sup> &nbsp;|&nbsp; SD<sub>log10</sub> = 0.04577</div>
+            <div class="live-eq" id="liveIg21">Ingrese EG y PFE para evaluar INTERGROWTH-21st en vivo.</div>
+          </div>
+
+          <div class="formula-card">
+            <h4>2. Peso Fetal Estimado — FMF (Nicolaides et al., UOG 2018) y Hadlock (1991)</h4>
+            <div class="eq">
+              <strong>FMF 2018:</strong> log<sub>10</sub>(Med<sub>FMF</sub>) = 0.34419185 + 0.13850433·EG − 0.001507285·EG<sup>2</sup> + 0.0000015258·EG<sup>3</sup> &nbsp;(SD<sub>log10</sub> = 0.0565)<br>
+              <strong>Hadlock 1991:</strong> ln(Media) = 0.578 + 0.332·EG − 0.00354·EG<sup>2</sup> &nbsp;(SD = 0.12 × Media)
+            </div>
+            <div class="live-eq" id="liveFmfHad">Ingrese EG y PFE para evaluar FMF y Hadlock en vivo.</div>
+          </div>
+
+          <div class="formula-card">
+            <h4>3. Doppler Fetoplacentario (FMF Ciobanu 2019 · Gómez 2008 · Mari 2000 · Kessler 2006)</h4>
+            <div class="eq">
+              <strong>IP AU:</strong> log<sub>10</sub>(Med) = 0.2856694 − 0.00949544·EG + 0.000003082·EG<sup>2</sup> (SD = 0.07484)<br>
+              <strong>IP ACM:</strong> log<sub>10</sub>(Med) = −0.4835817 + 0.0485145·EG − 0.00054582·EG<sup>2</sup> − 0.000006475·EG<sup>3</sup> (SD = 0.08023)<br>
+              <strong>ICP = IP ACM / IP AU</strong> | log<sub>10</sub>(Med) = −0.3704857 + 0.0126729·EG + 0.0011136·EG<sup>2</sup> − 0.00002604·EG<sup>3</sup> (SD = 0.10974)<br>
+              <strong>IP Medio AUt:</strong> log<sub>10</sub>(Med) = 0.8511003 − 0.0727866·EG + 0.0018332·EG<sup>2</sup> − 0.00001657·EG<sup>3</sup> (SD = 0.10240)<br>
+              <strong>VPS ACM (Mari 2000):</strong> Mediana = e<sup>(2.31 + 0.0464·EG)</sup> &nbsp;|&nbsp; <strong>IP DV:</strong> log<sub>10</sub>(Med) = −0.2100524 − 0.0023827·EG (SD = 0.11541)
+            </div>
+            <div class="live-eq" id="liveDoppler">Ingrese parámetros Doppler para evaluar en vivo.</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- RIGHT PERSISTENT LIVE MONITOR (Windows / Desktop) -->
+    <aside class="monitor no-print">
+      <div class="mon-title">
+        <span><span class="mon-live-dot"></span>Monitor Clínico en Vivo</span>
+        <span id="monModelTag">FMF 2018</span>
+      </div>
+
+      <div class="mon-stage" id="monStageBox">
+        <div class="mon-stage-lbl">Estadificación RCF (ISUOG / BCNatal)</div>
+        <div class="mon-stage-val" id="monStageTitle">Pendiente de datos</div>
+        <p class="mon-stage-sub" id="monStageSub">Complete Edad Gestacional, PFE y Doppler.</p>
+      </div>
+
+      <div class="mon-kpi-grid">
+        <div class="mon-kpi"><div class="mon-kpi-l">Edad Gest.</div><div class="mon-kpi-v" id="monGa">—</div><div class="mon-kpi-s" id="monEdd">FPP: —</div></div>
+        <div class="mon-kpi"><div class="mon-kpi-l">PFE</div><div class="mon-kpi-v" id="monEfw">—</div><div class="mon-kpi-s" id="monEfwP">FMF · IG-21st</div></div>
+        <div class="mon-kpi"><div class="mon-kpi-l">ICP</div><div class="mon-kpi-v" id="monCpr">—</div><div class="mon-kpi-s" id="monCprP">ACM / AU</div></div>
+        <div class="mon-kpi"><div class="mon-kpi-l">Culminación</div><div class="mon-kpi-v" id="monDeliv" style="font-size:12.5px;">—</div><div class="mon-kpi-s" id="monRoute">—</div></div>
+      </div>
+
+      <div class="audit-box">
+        <h6>Auditoría de Consistencia Clínica</h6>
+        <div id="auditList"><div class="audit-item"><span class="dot-ok">●</span><span>Sin inconsistencias detectadas.</span></div></div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- ANDROID FIXED BOTTOM NAVIGATION -->
+  <nav class="mobile-nav no-print">
+    <button class="mn-btn active" data-sec="sec-dating" onclick="goSection('sec-dating')"><span class="mn-dot">1</span>Datación</button>
+    <button class="mn-btn" data-sec="sec-biometry" onclick="goSection('sec-biometry')"><span class="mn-dot">2</span>Biometría</button>
+    <button class="mn-btn" data-sec="sec-doppler" onclick="goSection('sec-doppler')"><span class="mn-dot">3</span>Doppler</button>
+    <button class="mn-btn" data-sec="sec-report" onclick="goSection('sec-report')"><span class="mn-dot">4</span>Informe</button>
+    <button class="mn-btn" data-sec="sec-formulas" onclick="goSection('sec-formulas')"><span class="mn-dot">Σ</span>Fórmulas</button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+const STORAGE_KEY = 'doppler_fetal_pro_v5';
+const DAY_MS = 86400000;
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function setPill(id, text, level) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (!text) { el.className = 'live-pill'; el.textContent = ''; return; }
+  el.className = 'live-pill show ' + (level === 'danger' ? 'lp-danger' : (level === 'warn' ? 'lp-warn' : 'lp-ok'));
+  el.textContent = text;
+}
+
+// =========================================================================
+// NAVIGATION
+// =========================================================================
+const SEC_META = {
+  'sec-dating':   ['1. Identificación y Datación Obstétrica', 'Motor OB Wheel (FUM, Ciclo, Eco, CRL, FIV, Concepción, FPP) + ACOG 700'],
+  'sec-biometry': ['2. Biometría y Crecimiento Fetal', 'Comparativa simultánea FMF 2018 · INTERGROWTH-21st · Hadlock 1991'],
+  'sec-doppler':  ['3. Flujometría Doppler Fetoplacentaria', 'IP AU, IP ACM, ICP, UCR, VPS ACM, Arterias Uterinas y Ductus Venoso'],
+  'sec-report':   ['4. Informe Clínico y Curvas de Referencia', 'Tabla bioestadística verificada, gráficos SVG y conclusión editable'],
+  'sec-formulas': ['5. Fórmulas Bioestadísticas y Auditoría', 'Ecuaciones exactas INTERGROWTH-21st, FMF e ISUOG evaluadas en vivo']
+};
+
+function goSection(secId) {
+  document.querySelectorAll('.module-section').forEach(s => s.classList.remove('active'));
+  document.getElementById(secId).classList.add('active');
+  document.querySelectorAll('.sb-item, .mn-btn').forEach(b => b.classList.toggle('active', b.dataset.sec === secId));
+  if (SEC_META[secId]) {
+    document.getElementById('wsTitle').textContent = SEC_META[secId][0];
+    document.getElementById('wsSub').textContent = SEC_META[secId][1];
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setLayoutMode(mode) {
+  const ws = document.getElementById('workspace');
+  ws.classList.toggle('all-mode', mode === 'all');
+  document.getElementById('vtStep').classList.toggle('active', mode === 'step');
+  document.getElementById('vtAll').classList.toggle('active', mode === 'all');
+}
+
+// =========================================================================
+// VERIFIED BIOSTATISTICAL ENGINE (IG-21st · FMF · HADLOCK · ISUOG)
+// =========================================================================
+function erf(x) {
+  const s = x >= 0 ? 1 : -1; x = Math.abs(x);
+  const t = 1 / (1 + 0.3275911 * x);
+  const y = 1 - (((((1.061405429*t - 1.453152027)*t + 1.421413741)*t - 0.284496736)*t + 0.254829592)*t)*Math.exp(-x*x);
+  return s * y;
+}
+function normCdf(z) { return 0.5 * (1 + erf(z / Math.SQRT2)); }
+function pctFromZ(z) { return Math.max(0.01, Math.min(99.99, normCdf(z) * 100)); }
+function fmtPct(p) { return p < 0.1 ? '< 0.1%' : (p > 99.9 ? '> 99.9%' : p.toFixed(1) + '%'); }
+
+function fmfEfwRef(ga) {
+  const lm = 0.344191852 + 0.138504330*ga - 0.00150728478*ga*ga + 0.00000152580262*ga*ga*ga;
+  const sd = 0.0565, med = Math.pow(10, lm);
+  return { med, sdLog: sd, p3: Math.pow(10, lm - 1.88079*sd), p10: Math.pow(10, lm - 1.28155*sd), p90: Math.pow(10, lm + 1.28155*sd) };
+}
+function evalFmfEfw(ga, v) { const r = fmfEfwRef(ga), z = (Math.log10(v) - Math.log10(r.med)) / r.sdLog; return { ...r, val: v, mom: v/r.med, z, pct: pctFromZ(z) }; }
+
+function ig21EfwRef(ga) {
+  const lm = 1.17264766 + 0.0639418775*ga + 0.00063727734*ga*ga - 0.0000188835028*ga*ga*ga;
+  const sd = 0.04576602, med = Math.pow(10, lm);
+  return { med, sdLog: sd, p3: Math.pow(10, lm - 1.88079*sd), p10: Math.pow(10, lm - 1.28155*sd), p90: Math.pow(10, lm + 1.28155*sd) };
+}
+function evalIg21Efw(ga, v) { const r = ig21EfwRef(ga), z = (Math.log10(v) - Math.log10(r.med)) / r.sdLog; return { ...r, val: v, mom: v/r.med, z, pct: pctFromZ(z) }; }
+
+function hadlockEfwRef(ga) {
+  const med = Math.exp(0.578 + 0.332*ga - 0.00354*ga*ga), sd = 0.12*med;
+  return { med, sd, p3: med - 1.88079*sd, p10: med - 1.28155*sd, p90: med + 1.28155*sd };
+}
+function evalHadlockEfw(ga, v) { const r = hadlockEfwRef(ga), z = (v - r.med) / r.sd; return { ...r, val: v, mom: v/r.med, z, pct: pctFromZ(z) }; }
+
+function evalLog10Ref(val, logMed, sdLog) {
+  const med = Math.pow(10, logMed), p5 = Math.pow(10, logMed - 1.64485*sdLog), p95 = Math.pow(10, logMed + 1.64485*sdLog);
+  const z = (Math.log10(val) - logMed) / sdLog;
+  return { val, med, p5, p95, mom: val/med, z, pct: pctFromZ(z), sdLog };
+}
+function uaRef(ga)  { return { logMed: 0.285669410 - 0.00949544379*ga + 0.00000308220623*ga*ga, sdLog: 0.07484293 }; }
+function mcaRef(ga) { return { logMed: -0.483581697 + 0.0485145035*ga - 0.000545822337*ga*ga - 0.00000647460091*ga*ga*ga, sdLog: 0.08022887 }; }
+function cprRef(ga) { return { logMed: -0.370485715 + 0.0126728678*ga + 0.00111361498*ga*ga - 0.0000260354904*ga*ga*ga, sdLog: 0.10973669 }; }
+function utaRef(ga) { return { logMed: 0.851100293 - 0.0727865734*ga + 0.00183322720*ga*ga - 0.0000165746124*ga*ga*ga, sdLog: 0.10239891 }; }
+function dvRef(ga)  { return { logMed: -0.21005237 - 0.00238269*ga, sdLog: 0.11540790 }; }
+function mcaPsvMed(ga) { return Math.exp(2.31 + 0.0464 * ga); }
+
+// Update dynamic reference placeholders in blank inputs according to GA & active model
+function updateDynamicPlaceholders(ga, efwModel) {
+  if (ga === null) {
+    document.getElementById('efw').placeholder = 'Ingrese EG para ver rango p10–p90';
+    document.getElementById('uaPi').placeholder = 'Ingrese EG para ver rango p50 / p95';
+    document.getElementById('mcaPi').placeholder = 'Ingrese EG para ver rango p5 / p50';
+    document.getElementById('mcaPsv').placeholder = 'Ingrese EG para ver p50 / 1.5 MoM';
+    document.getElementById('utaR').placeholder = 'Opcional';
+    document.getElementById('utaL').placeholder = 'Opcional';
+    document.getElementById('utaMean').placeholder = 'Auto o manual';
+    document.getElementById('dvPi').placeholder = 'Ingrese EG para ver rango p50 / p95';
+    return;
+  }
+  const eRef = efwModel === 'ig21' ? ig21EfwRef(ga) : (efwModel === 'hadlock' ? hadlockEfwRef(ga) : fmfEfwRef(ga));
+  document.getElementById('efw').placeholder = `p10–p90: ${Math.round(eRef.p10)}–${Math.round(eRef.p90)} g (p50: ${Math.round(eRef.med)})`;
+
+  const ua = evalLog10Ref(1, uaRef(ga).logMed, uaRef(ga).sdLog);
+  document.getElementById('uaPi').placeholder = `p50: ${ua.med.toFixed(2)} | p95: ${ua.p95.toFixed(2)}`;
+
+  const mca = evalLog10Ref(1, mcaRef(ga).logMed, mcaRef(ga).sdLog);
+  document.getElementById('mcaPi').placeholder = `p5: ${mca.p5.toFixed(2)} | p50: ${mca.med.toFixed(2)}`;
+
+  const psvM = mcaPsvMed(ga);
+  document.getElementById('mcaPsv').placeholder = `p50: ${psvM.toFixed(1)} | 1.5 MoM: ${(psvM*1.5).toFixed(1)} cm/s`;
+
+  const uta = evalLog10Ref(1, utaRef(ga).logMed, utaRef(ga).sdLog);
+  const utaPh = `p50: ${uta.med.toFixed(2)} | p95: ${uta.p95.toFixed(2)}`;
+  document.getElementById('utaR').placeholder = utaPh;
+  document.getElementById('utaL').placeholder = utaPh;
+  document.getElementById('utaMean').placeholder = utaPh;
+
+  const dv = evalLog10Ref(1, dvRef(ga).logMed, dvRef(ga).sdLog);
+  document.getElementById('dvPi').placeholder = `p50: ${dv.med.toFixed(2)} | p95: ${dv.p95.toFixed(2)}`;
+}
+
+// =========================================================================
+// OB WHEEL + ACOG 700
+// =========================================================================
+const OBW_FIELDS = ['obwLmp','obwCycle','obwUsDate','obwUsW','obwUsD','obwCrlDate','obwCrlMm','obwCrlFormula','obwIvfDate','obwIvfAge','obwConcDate','obwEdd','tmDate','tmW','tmD'];
+let obwActiveSource = 'manual', obwCurrentEddMs = null, obwAcogRecommended = null, manualConclusionEdited = false;
+
+function numVal(id) { const v = parseFloat(document.getElementById(id).value); return isNaN(v) ? null : v; }
+function parseIsoDateUTC(s) { if (!s) return null; const p = s.split('-').map(Number); return (p.length===3 && !p.some(isNaN)) ? Date.UTC(p[0], p[1]-1, p[2]) : null; }
+function fmtIsoDateUTC(ms) { const d = new Date(ms); return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`; }
+function fmtHumanDateUTC(ms) { if (ms===null||isNaN(ms)) return '—'; const d = new Date(ms); return `${String(d.getUTCDate()).padStart(2,'0')}/${String(d.getUTCMonth()+1).padStart(2,'0')}/${d.getUTCFullYear()}`; }
+function calcCrlDays(mm, form) {
+  if (!mm || mm < 2 || mm > 110) return null;
+  if (form === 'robinson') return Math.round(8.052 * Math.sqrt(mm * 1.037) + 23.73);
+  if (form === 'intergrowth') return Math.round(40.9041 + 3.21585 * Math.sqrt(mm) + 0.348956 * mm);
+  const c = mm / 10;
+  return Math.round(Math.exp(1.684969 + 0.315646*c - 0.049306*c*c + 0.004057*c*c*c - 0.000120456*c*c*c*c) * 7);
+}
+function getExamDateMs() {
+  const s = document.getElementById('examDate').value;
+  if (s) return parseIsoDateUTC(s);
+  const n = new Date(); return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
+}
+function highlightObw(src) {
+  const map = { lmp:'boxLmp', us:'boxUs', crl:'boxCrl', ivf:'boxIvf', conc:'boxConc', edd:'boxEdd' };
+  Object.values(map).forEach(id => document.getElementById(id)?.classList.remove('active-src'));
+  if (map[src]) document.getElementById(map[src]).classList.add('active-src');
+  const lbl = { lmp:'FUM', us:'Ecografía', crl:'CRL', ivf:'FIV', conc:'Concepción', edd:'FPP', manual:'Manual' };
+  document.getElementById('obwSourceBadge').textContent = 'Fuente: ' + (lbl[src] || 'Manual');
+}
+function setEddAndSync(eddMs, src, skip) {
+  obwActiveSource = src; obwCurrentEddMs = eddMs; highlightObw(src);
+  if (eddMs === null || isNaN(eddMs)) { ['msT2','msT3','ms37','ms39','msEdd'].forEach(id => document.getElementById(id).textContent = '—'); return; }
+  if (skip !== 'obwEdd') document.getElementById('obwEdd').value = fmtIsoDateUTC(eddMs);
+  if (skip !== 'obwConcDate') document.getElementById('obwConcDate').value = fmtIsoDateUTC(eddMs - 266*DAY_MS);
+  const lmpEq = eddMs - 280*DAY_MS;
+  document.getElementById('msT2').textContent = fmtHumanDateUTC(lmpEq + 98*DAY_MS);
+  document.getElementById('msT3').textContent = fmtHumanDateUTC(lmpEq + 196*DAY_MS);
+  document.getElementById('ms37').textContent = fmtHumanDateUTC(lmpEq + 259*DAY_MS);
+  document.getElementById('ms39').textContent = fmtHumanDateUTC(lmpEq + 273*DAY_MS);
+  document.getElementById('msEdd').textContent = fmtHumanDateUTC(eddMs);
+  const examMs = getExamDateMs(), egaDays = Math.round((examMs - lmpEq) / DAY_MS);
+  if (egaDays >= 0 && egaDays <= 315) {
+    document.getElementById('gaWeeks').value = Math.floor(egaDays / 7);
+    document.getElementById('gaDays').value = egaDays % 7;
+    if (!document.getElementById('tmDate').value) document.getElementById('tmDate').value = fmtIsoDateUTC(examMs);
+    tmFromDate(true);
+  }
+  evaluateAcogRedating(); recalculate();
+}
+function obwFromLmp() { const m = parseIsoDateUTC(document.getElementById('obwLmp').value), c = numVal('obwCycle')||28; if (m!==null) setEddAndSync(m+(280+(c-28))*DAY_MS,'lmp','obwLmp'); }
+function obwFromUs()  { const m = parseIsoDateUTC(document.getElementById('obwUsDate').value), w = numVal('obwUsW'), d = numVal('obwUsD')||0; if (m!==null && w!==null) setEddAndSync(m+(280-(w*7+d))*DAY_MS,'us','obwUs'); }
+function obwFromCrl() { const m = parseIsoDateUTC(document.getElementById('obwCrlDate').value), mm = numVal('obwCrlMm'), f = document.getElementById('obwCrlFormula').value; const gd = calcCrlDays(mm,f); if (m!==null && gd!==null) setEddAndSync(m+(280-gd)*DAY_MS,'crl','obwCrl'); }
+function obwFromIvf() { const m = parseIsoDateUTC(document.getElementById('obwIvfDate').value), a = parseInt(document.getElementById('obwIvfAge').value,10)||0; if (m!==null) setEddAndSync(m+(266-a)*DAY_MS,'ivf','obwIvf'); }
+function obwFromConc(){ const m = parseIsoDateUTC(document.getElementById('obwConcDate').value); if (m!==null) setEddAndSync(m+266*DAY_MS,'conc','obwConcDate'); }
+function obwFromEdd() { const m = parseIsoDateUTC(document.getElementById('obwEdd').value); if (m!==null) setEddAndSync(m,'edd','obwEdd'); }
+function tmFromDate(s){ if (obwCurrentEddMs===null) return; const t = parseIsoDateUTC(document.getElementById('tmDate').value); if (t===null) return; const d = Math.round((t-(obwCurrentEddMs-280*DAY_MS))/DAY_MS); if (d>=0&&d<=320){document.getElementById('tmW').value=Math.floor(d/7);document.getElementById('tmD').value=d%7;} if(!s) saveState(); }
+function tmFromGa()   { if (obwCurrentEddMs===null) return; const w = numVal('tmW'), d = numVal('tmD')||0; if (w===null) return; document.getElementById('tmDate').value = fmtIsoDateUTC((obwCurrentEddMs-280*DAY_MS)+(w*7+d)*DAY_MS); saveState(); }
+
+function evaluateAcogRedating() {
+  const box = document.getElementById('acogRedateBox'), lmpMs = parseIsoDateUTC(document.getElementById('obwLmp').value), c = numVal('obwCycle')||28;
+  if (lmpMs===null) { box.style.display='none'; return; }
+  const eddLmp = lmpMs + (280+(c-28))*DAY_MS, lmpEff = eddLmp - 280*DAY_MS;
+  let usMs=null, usDays=null, usLbl='';
+  const cMs = parseIsoDateUTC(document.getElementById('obwCrlDate').value), mm = numVal('obwCrlMm');
+  if (cMs!==null && mm>=2 && mm<=110) { usMs=cMs; usDays=calcCrlDays(mm,document.getElementById('obwCrlFormula').value); usLbl=`CRL (${mm} mm)`; }
+  else { const uMs=parseIsoDateUTC(document.getElementById('obwUsDate').value), uw=numVal('obwUsW'), ud=numVal('obwUsD')||0; if (uMs!==null&&uw!==null){usMs=uMs;usDays=uw*7+ud;usLbl=`Eco (${uw}+${ud}s)`;} }
+  if (usMs===null||usDays===null) { box.style.display='none'; return; }
+  const diff = Math.abs(usDays - Math.round((usMs - lmpEff)/DAY_MS));
+  let thr = 21; if (usDays<=62) thr=5; else if (usDays<=111) thr=7; else if (usDays<=153) thr=10; else if (usDays<=195) thr=14;
+  const redate = diff > thr;
+  obwAcogRecommended = redate ? (cMs!==null&&mm? 'crl':'us') : 'lmp';
+  box.style.display = 'flex';
+  box.className = 'acog-bar ' + (redate ? 'redate' : 'keep');
+  document.getElementById('acogRedateText').innerHTML = redate
+    ? `<strong>ACOG 700 — RECALIFICAR POR ${usLbl}:</strong> Discrepancia de ${diff} d (&gt; ${thr} d).`
+    : `<strong>ACOG 700 — MANTENER FUM:</strong> Discrepancia de ${diff} d (≤ ${thr} d).`;
+}
+function applyAcogChoice() {
+  if (obwAcogRecommended==='crl') obwFromCrl(); else if (obwAcogRecommended==='us') obwFromUs(); else if (obwAcogRecommended==='lmp') obwFromLmp();
+  showToast('Criterio ACOG 700 aplicado.');
+}
+
+function toggleBioCalc() { const b = document.getElementById('bioCalcBox'); b.style.display = b.style.display==='none'?'block':'none'; }
+function calcHadlock4() {
+  const bpd=numVal('bpd'), hc=numVal('hc'), ac=numVal('ac'), fl=numVal('fl');
+  if (bpd&&hc&&ac&&fl) {
+    const B=bpd/10, H=hc/10, A=ac/10, F=fl/10;
+    document.getElementById('efw').value = Math.round(Math.pow(10, 1.3596 + 0.0064*H + 0.0424*A + 0.174*F + 0.00061*B*A - 0.00386*A*F));
+    recalculate();
+  }
+}
+function syncUtaMean() { const r=numVal('utaR'), l=numVal('utaL'); if (r!==null&&l!==null) document.getElementById('utaMean').value = ((r+l)/2).toFixed(2); }
+
+// =========================================================================
+// MAIN RECALCULATE + DYNAMIC PLACEHOLDERS + INLINE PILLS + AUDITOR
+// =========================================================================
+function recalculate() {
+  const w = numVal('gaWeeks'), d = numVal('gaDays') || 0;
+  const efwModel = document.getElementById('efwModel').value;
+  saveState();
+
+  if (w === null || w < 20 || w > 42 || d < 0 || d > 6) {
+    updateDynamicPlaceholders(null, efwModel);
+    ['pillEfw','pillUa','pillMca','pillPsv','pillUta','pillDv'].forEach(id => setPill(id, '', 'ok'));
+    document.getElementById('gaDisplayBadge').textContent = 'EG: Ingrese 20–42 sem';
+    document.getElementById('monGa').textContent = '—';
+    document.getElementById('monEfw').textContent = '—';
+    document.getElementById('monCpr').textContent = '—';
+    document.getElementById('mhGaSub').textContent = 'EG: — · RCF: Pendiente';
+    document.getElementById('resultsBody').innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--ink-500);">Ingrese una Edad Gestacional válida entre 20+0 y 42+0 semanas.</td></tr>';
+    drawEfwChart(null, null); drawCprChart(null, null);
+    return;
+  }
+
+  const ga = w + d / 7;
+  updateDynamicPlaceholders(ga, efwModel);
+
+  document.getElementById('gaDisplayBadge').textContent = `EG: ${w}+${d} sem (${ga.toFixed(2)} sem)`;
+  document.getElementById('monGa').textContent = `${w}+${d} sem`;
+  document.getElementById('monEdd').textContent = obwCurrentEddMs ? `FPP ${fmtHumanDateUTC(obwCurrentEddMs)}` : `${ga.toFixed(2)} sem`;
+
+  const efw = numVal('efw');
+  const modelNames = { fmf:'FMF 2018', ig21:'INTERGROWTH-21st', hadlock:'Hadlock 1991' };
+  document.getElementById('refModelTag').textContent = 'Estándar activo: ' + modelNames[efwModel];
+  document.getElementById('monModelTag').textContent = modelNames[efwModel];
+
+  const acPct = numVal('acPct'), dropQ = document.getElementById('dropQuartiles').checked, cctgAbn = document.getElementById('cctgAbn').checked;
+  const uaPi = numVal('uaPi'), uaFlow = document.getElementById('uaFlow').value, mcaPi = numVal('mcaPi'), mcaPsv = numVal('mcaPsv');
+  const utaMean = numVal('utaMean'), dvPi = numVal('dvPi'), dvWave = document.getElementById('dvWave').value;
+
+  const audit = [];
+  if (ga < 22 && efwModel === 'ig21') audit.push({ t:'warn', m:'INTERGROWTH-21st PFE está validado de 22 a 40 semanas; usando extrapolación.' });
+  if ((uaFlow === 'aedv' || uaFlow === 'redv') && !uaPi) audit.push({ t:'warn', m:'Flujo diastólico AU ausente/reverso seleccionado sin registrar IP AU.' });
+  if (uaPi && (uaPi < 0.35 || uaPi > 3.5)) audit.push({ t:'err', m:`IP AU (${uaPi}) fuera de rango fisiológico habitual (0.35–3.50). Verifique.` });
+  if (mcaPi && (mcaPi < 0.5 || mcaPi > 3.8)) audit.push({ t:'err', m:`IP ACM (${mcaPi}) fuera de rango fisiológico habitual (0.50–3.80). Verifique.` });
+
+  const rows = [];
+  let resFmf=null, resIg=null, resHad=null, resPrim=null, resUa=null, resMca=null, resCpr=null, resUta=null, resDv=null, resPsv=null;
+
+  if (efw && efw > 0) {
+    resFmf = evalFmfEfw(ga, efw);
+    resIg  = evalIg21Efw(ga, efw);
+    resHad = evalHadlockEfw(ga, efw);
+    resPrim = efwModel === 'ig21' ? resIg : (efwModel === 'hadlock' ? resHad : resFmf);
+
+    setPill('pillEfw', `${fmtPct(resPrim.pct)} · ${resPrim.mom.toFixed(2)} MoM`, resPrim.pct<3?'danger':(resPrim.pct<10||resPrim.pct>90?'warn':'ok'));
+
+    const bEfw = p => p<3?'<span class="badge b-danger">&lt; p3</span>':(p<10?'<span class="badge b-warn">&lt; p10</span>':(p>90?'<span class="badge b-warn">&gt; p90</span>':'<span class="badge b-ok">AEG</span>'));
+    [
+      ['PFE — FMF (2018)', resFmf, efwModel==='fmf'],
+      ['PFE — INTERGROWTH-21st', resIg, efwModel==='ig21'],
+      ['PFE — Hadlock (1991)', resHad, efwModel==='hadlock']
+    ].forEach(([lbl, r, isAct]) => {
+      const abn = r.pct < 10 || r.pct > 90;
+      rows.push(`<tr class="${abn?'abn':''}"><td>${isAct?'<strong>'+lbl+' ★</strong>':lbl}</td><td class="num">${efw} g</td><td class="num">${Math.round(r.med)} g</td><td class="num">${Math.round(r.p10)}–${Math.round(r.p90)} g</td><td class="num">${r.mom.toFixed(2)}</td><td class="num">${r.z.toFixed(2)}</td><td class="num">${fmtPct(r.pct)}</td><td>${bEfw(r.pct)}</td></tr>`);
+    });
+
+    document.getElementById('monEfw').textContent = `${efw} g`;
+    document.getElementById('monEfwP').textContent = `FMF ${fmtPct(resFmf.pct)} · IG21 ${fmtPct(resIg.pct)}`;
+    if ((resFmf.pct < 10) !== (resIg.pct < 10)) {
+      audit.push({ t:'warn', m:`Divergencia p10 entre FMF (${fmtPct(resFmf.pct)}) e INTERGROWTH-21st (${fmtPct(resIg.pct)}).` });
+    }
+  } else {
+    setPill('pillEfw', '', 'ok');
+    document.getElementById('monEfw').textContent = '—';
+    document.getElementById('monEfwP').textContent = 'Ingrese PFE';
+  }
+
+  if (uaPi && uaPi > 0) {
+    const r = uaRef(ga); resUa = evalLog10Ref(uaPi, r.logMed, r.sdLog);
+    const abn = uaFlow !== 'positive' || resUa.pct > 95;
+    setPill('pillUa', `${fmtPct(resUa.pct)} · ${resUa.mom.toFixed(2)} MoM`, abn?'danger':(resUa.pct>90?'warn':'ok'));
+    let b = '<span class="badge b-ok">Normal</span>';
+    if (uaFlow==='redv') b = '<span class="badge b-danger">REDV (Est. III)</span>';
+    else if (uaFlow==='aedv') b = '<span class="badge b-danger">AEDV (Est. II)</span>';
+    else if (resUa.pct>95) b = '<span class="badge b-danger">&gt; p95</span>';
+    rows.push(`<tr class="${abn?'abn':''}"><td><strong>IP Arteria Umbilical</strong></td><td class="num">${uaPi.toFixed(2)}</td><td class="num">${resUa.med.toFixed(2)}</td><td class="num">${resUa.p5.toFixed(2)}–${resUa.p95.toFixed(2)}</td><td class="num">${resUa.mom.toFixed(2)}</td><td class="num">${resUa.z.toFixed(2)}</td><td class="num">${fmtPct(resUa.pct)}</td><td>${b}</td></tr>`);
+  } else setPill('pillUa', '', 'ok');
+
+  if (mcaPi && mcaPi > 0) {
+    const r = mcaRef(ga); resMca = evalLog10Ref(mcaPi, r.logMed, r.sdLog);
+    const abn = resMca.pct < 5;
+    setPill('pillMca', `${fmtPct(resMca.pct)} · ${resMca.mom.toFixed(2)} MoM`, abn?'danger':(resMca.pct<10?'warn':'ok'));
+    rows.push(`<tr class="${abn?'abn':''}"><td><strong>IP Art. Cerebral Media</strong></td><td class="num">${mcaPi.toFixed(2)}</td><td class="num">${resMca.med.toFixed(2)}</td><td class="num">${resMca.p5.toFixed(2)}–${resMca.p95.toFixed(2)}</td><td class="num">${resMca.mom.toFixed(2)}</td><td class="num">${resMca.z.toFixed(2)}</td><td class="num">${fmtPct(resMca.pct)}</td><td>${abn?'<span class="badge b-danger">&lt; p5 (Vasodil.)</span>':'<span class="badge b-ok">Normal</span>'}</td></tr>`);
+  } else setPill('pillMca', '', 'ok');
+
+  if (uaPi && uaPi > 0 && mcaPi && mcaPi > 0) {
+    const cprVal = mcaPi/uaPi, ucrVal = uaPi/mcaPi, r = cprRef(ga);
+    resCpr = evalLog10Ref(cprVal, r.logMed, r.sdLog);
+    const abn = resCpr.pct < 5;
+    rows.push(`<tr class="${abn?'abn':''}"><td><strong>ICP (ACM / AU)</strong></td><td class="num">${cprVal.toFixed(2)}</td><td class="num">${resCpr.med.toFixed(2)}</td><td class="num">${resCpr.p5.toFixed(2)}–${resCpr.p95.toFixed(2)}</td><td class="num">${resCpr.mom.toFixed(2)}</td><td class="num">${resCpr.z.toFixed(2)}</td><td class="num">${fmtPct(resCpr.pct)}</td><td>${abn?'<span class="badge b-danger">&lt; p5 (Redist.)</span>':'<span class="badge b-ok">Normal</span>'}</td></tr>`);
+    const ucrPct = 100 - resCpr.pct;
+    rows.push(`<tr class="${ucrPct>95?'abn':''}"><td>UCR (AU / ACM)</td><td class="num">${ucrVal.toFixed(2)}</td><td class="num">${(1/resCpr.med).toFixed(2)}</td><td class="num">&lt; ${(1/resCpr.p5).toFixed(2)}</td><td class="num">${(ucrVal*resCpr.med).toFixed(2)}</td><td class="num">${(-resCpr.z).toFixed(2)}</td><td class="num">${fmtPct(ucrPct)}</td><td>${ucrPct>95?'<span class="badge b-danger">&gt; p95</span>':'<span class="badge b-ok">Normal</span>'}</td></tr>`);
+    document.getElementById('monCpr').textContent = cprVal.toFixed(2);
+    document.getElementById('monCprP').textContent = `${fmtPct(resCpr.pct)} · ${resCpr.mom.toFixed(2)} MoM`;
+  } else {
+    document.getElementById('monCpr').textContent = '—';
+    document.getElementById('monCprP').textContent = 'Requiere AU y ACM';
+  }
+
+  if (mcaPsv && mcaPsv > 0) {
+    const med = mcaPsvMed(ga), mom = mcaPsv/med; resPsv = { val:mcaPsv, med, mom };
+    setPill('pillPsv', `${mom.toFixed(2)} MoM`, mom>=1.5?'danger':(mom>=1.29?'warn':'ok'));
+    rows.push(`<tr class="${mom>=1.5?'abn':''}"><td><strong>VPS ACM (Mari 2000)</strong></td><td class="num">${mcaPsv.toFixed(1)}</td><td class="num">${med.toFixed(1)}</td><td class="num">&lt; ${(med*1.5).toFixed(1)}</td><td class="num">${mom.toFixed(2)}</td><td class="num">—</td><td class="num">—</td><td>${mom>=1.5?'<span class="badge b-danger">≥ 1.5 MoM</span>':'<span class="badge b-ok">Normal</span>'}</td></tr>`);
+  } else setPill('pillPsv', '', 'ok');
+
+  if (utaMean && utaMean > 0) {
+    const r = utaRef(ga); resUta = evalLog10Ref(utaMean, r.logMed, r.sdLog);
+    const abn = resUta.pct > 95;
+    setPill('pillUta', `${fmtPct(resUta.pct)} · ${resUta.mom.toFixed(2)} MoM`, abn?'danger':(resUta.pct>90?'warn':'ok'));
+    rows.push(`<tr class="${abn?'abn':''}"><td><strong>IP Medio Art. Uterinas</strong></td><td class="num">${utaMean.toFixed(2)}</td><td class="num">${resUta.med.toFixed(2)}</td><td class="num">${resUta.p5.toFixed(2)}–${resUta.p95.toFixed(2)}</td><td class="num">${resUta.mom.toFixed(2)}</td><td class="num">${resUta.z.toFixed(2)}</td><td class="num">${fmtPct(resUta.pct)}</td><td>${abn?'<span class="badge b-danger">&gt; p95</span>':'<span class="badge b-ok">Normal</span>'}</td></tr>`);
+  } else setPill('pillUta', '', 'ok');
+
+  if ((dvPi && dvPi > 0) || dvWave !== 'positive') {
+    const r = dvRef(ga); resDv = dvPi ? evalLog10Ref(dvPi, r.logMed, r.sdLog) : null;
+    const abn = dvWave !== 'positive' || (resDv && resDv.pct > 95);
+    setPill('pillDv', resDv ? `${fmtPct(resDv.pct)} · ${resDv.mom.toFixed(2)} MoM` : dvWave, abn?'danger':'ok');
+    rows.push(`<tr class="${abn?'abn':''}"><td><strong>Ductus Venoso</strong></td><td class="num">${dvPi?dvPi.toFixed(2):'—'} (${dvWave})</td><td class="num">${Math.pow(10,r.logMed).toFixed(2)}</td><td class="num">&lt; ${Math.pow(10,r.logMed+1.64485*r.sdLog).toFixed(2)}</td><td class="num">${resDv?resDv.mom.toFixed(2):'—'}</td><td class="num">${resDv?resDv.z.toFixed(2):'—'}</td><td class="num">${resDv?fmtPct(resDv.pct):'—'}</td><td>${abn?'<span class="badge b-danger">Alterado</span>':'<span class="badge b-ok">Normal</span>'}</td></tr>`);
+  } else setPill('pillDv', '', 'ok');
+
+  document.getElementById('resultsBody').innerHTML = rows.length ? rows.join('') : '<tr><td colspan="8" style="text-align:center;color:var(--ink-500);">Ingrese PFE y/o parámetros Doppler.</td></tr>';
+
+  const st = evaluateStaging({ ga, resPrim, acPct, dropQ, cctgAbn, resUa, uaFlow, resMca, resCpr, resUta, resDv, dvWave });
+  document.getElementById('monStageBox').className = 'mon-stage ' + st.cls;
+  document.getElementById('monStageTitle').textContent = st.shortTitle;
+  document.getElementById('monStageSub').textContent = st.reason;
+  document.getElementById('monDeliv').textContent = st.delivShort;
+  document.getElementById('monRoute').textContent = st.routeShort;
+  document.getElementById('mhGaSub').textContent = `EG: ${w}+${d}s · ${st.shortTitle}`;
+
+  if (!audit.length) audit.push({ t:'ok', m:'Consistencia de datos y rangos fisiológicos verificados.' });
+  document.getElementById('auditList').innerHTML = audit.map(a => `<div class="audit-item"><span class="${a.t==='err'?'dot-err':(a.t==='warn'?'dot-warn':'dot-ok')}">●</span><span>${a.m}</span></div>`).join('');
+
+  document.getElementById('liveIg21').innerHTML = resIg ? `<strong>EG ${ga.toFixed(2)}s:</strong> Med IG-21st = <b>${resIg.med.toFixed(1)} g</b> | MoM = <b>${resIg.mom.toFixed(3)}</b> | Z = <b>${resIg.z.toFixed(2)}</b> → <b>${fmtPct(resIg.pct)}</b>` : 'Ingrese EG y PFE.';
+  document.getElementById('liveFmfHad').innerHTML = resFmf ? `<strong>FMF:</strong> Med ${resFmf.med.toFixed(1)} g, Z=${resFmf.z.toFixed(2)} (${fmtPct(resFmf.pct)}) | <strong>Hadlock:</strong> Media ${resHad.med.toFixed(1)} g, Z=${resHad.z.toFixed(2)} (${fmtPct(resHad.pct)})` : 'Ingrese EG y PFE.';
+  const dP = [];
+  if (resUa) dP.push(`AU: ${resUa.mom.toFixed(2)} MoM (${fmtPct(resUa.pct)})`);
+  if (resMca) dP.push(`ACM: ${resMca.mom.toFixed(2)} MoM (${fmtPct(resMca.pct)})`);
+  if (resCpr) dP.push(`ICP: ${resCpr.mom.toFixed(2)} MoM (${fmtPct(resCpr.pct)})`);
+  document.getElementById('liveDoppler').innerHTML = dP.length ? '<strong>En vivo:</strong> ' + dP.join(' · ') : 'Ingrese parámetros Doppler.';
+
+  drawEfwChart(ga, efw);
+  drawCprChart(ga, resCpr ? resCpr.val : null);
+
+  if (!manualConclusionEdited) {
+    const lines = [`GESTACIÓN DE ${w} ${d}/7 SEMANAS — EVALUACIÓN DE CRECIMIENTO Y DOPPLER FETAL:`];
+    if (efw && resPrim) lines.push(`• PFE: ${efw} g (${modelNames[efwModel]}: ${fmtPct(resPrim.pct)}, Z = ${resPrim.z.toFixed(2)}, ${resPrim.mom.toFixed(2)} MoM | FMF: ${fmtPct(resFmf.pct)} | IG-21st: ${fmtPct(resIg.pct)}).`);
+    const dp = [];
+    if (resUa) dp.push(`IP AU ${resUa.val.toFixed(2)} (${fmtPct(resUa.pct)}, diástole ${uaFlow==='positive'?'positiva':uaFlow.toUpperCase()})`);
+    if (resMca) dp.push(`IP ACM ${resMca.val.toFixed(2)} (${fmtPct(resMca.pct)})`);
+    if (resCpr) dp.push(`ICP ${resCpr.val.toFixed(2)} (${fmtPct(resCpr.pct)}, ${resCpr.mom.toFixed(2)} MoM)`);
+    if (resUta) dp.push(`IP Medio AUt ${resUta.val.toFixed(2)} (${fmtPct(resUta.pct)})`);
+    if (resPsv) dp.push(`VPS ACM ${resPsv.val.toFixed(1)} cm/s (${resPsv.mom.toFixed(2)} MoM)`);
+    if (resDv) dp.push(`IP DV ${resDv.val.toFixed(2)} (${fmtPct(resDv.pct)}, onda-a ${dvWave})`);
+    if (dp.length) lines.push(`• Doppler: ${dp.join(' | ')}.`);
+    lines.push(`• Estadificación: ${st.title}.`);
+    lines.push(`• Conducta sugerida: ${st.delivShort} — ${st.routeShort}.`);
+    document.getElementById('conclusionBox').textContent = lines.join('\n');
+  }
+}
+
+function evaluateStaging(c) {
+  const isEarly = c.ga < 32, p = c.resPrim ? c.resPrim.pct : null;
+  const s10 = (p!==null && p<10) || (c.acPct!==null && c.acPct<10);
+  const s3  = (p!==null && p<3)  || (c.acPct!==null && c.acPct<3);
+  const uaA = c.resUa && c.resUa.pct>95, mcaA = c.resMca && c.resMca.pct<5, cprA = c.resCpr && c.resCpr.pct<5, utaA = c.resUta && c.resUta.pct>95;
+  const dvA = (c.resDv && c.resDv.pct>95) || c.dvWave==='absent', anySt1 = uaA||mcaA||cprA||utaA;
+
+  if (c.dvWave==='reversed'||c.cctgAbn) return { cls:'danger', shortTitle:'RCF Estadio IV', title:'RCF ESTADIO IV — Alto Riesgo de Acidosis/Muerte Fetal', reason:'Onda-a reversa en DV o cCTG alterado.', delivShort:'Inmediata (≥26s)', routeShort:'Cesárea electiva' };
+  if (c.uaFlow==='redv'||dvA)           return { cls:'danger', shortTitle:'RCF Estadio III', title:'RCF ESTADIO III — Sospecha de Acidosis', reason:'REDV en AU o DV alterado.', delivShort:'30 0/7 semanas', routeShort:'Cesárea' };
+  if (c.uaFlow==='aedv')                return { cls:'danger', shortTitle:'RCF Estadio II', title:'RCF ESTADIO II — Insuficiencia Placentaria Severa', reason:'Flujo diastólico ausente en AU (AEDV).', delivShort:'34 0/7 semanas', routeShort:'Cesárea' };
+  const late2of3 = !isEarly && ((s10?1:0)+(c.dropQ?1:0)+((cprA||uaA)?1:0)>=2);
+  const earlyD = isEarly && (s3 || (s10 && (uaA||utaA)));
+  if (s3 || (s10 && anySt1) || late2of3 || earlyD) return { cls:'warn', shortTitle:`RCF ${isEarly?'Precoz':'Tardío'} Est. I`, title:`RCF ${isEarly?'PRECOZ':'TARDÍO'} ESTADIO I`, reason:'Restricción biométrica con alteración Doppler o PFE < p3.', delivShort:'37 0/7 semanas', routeShort:'Parto vaginal (monit. cont.)' };
+  if (s10 && !anySt1) return { cls:'warn', shortTitle:'PEG (Sin RCF)', title:'PEG — Pequeño para Edad Gestacional', reason:'PFE p3–p10 con Doppler normal.', delivShort:'39–40 sem (ISUOG)', routeShort:'Parto vaginal' };
+  if (!s10 && anySt1) return { cls:'warn', shortTitle:'AEG + Doppler Alt.', title:'AEG con Alteración Doppler Aislada', reason:'PFE ≥ p10 con Doppler alterado; vigilar semanalmente.', delivShort:'Individualizar', routeShort:'Parto vaginal' };
+  if (p !== null) return { cls:p>90?'warn':'ok', shortTitle:p>90?'GEG (> p90)':'AEG Normal', title:p>90?'Grande para Edad Gestacional (GEG)':'Crecimiento Adecuado y Doppler Normal', reason:p>90?'Descartar diabetes gestacional.':'Parámetros en rangos fisiológicos.', delivShort:'Término habitual', routeShort:'Parto vaginal' };
+  return { cls:'', shortTitle:'Pendiente', title:'Datos Parciales', reason:'Complete PFE y Doppler.', delivShort:'—', routeShort:'—' };
+}
+
+function drawEfwChart(gaPt, efwPt) {
+  const svg = document.getElementById('svgEfw'), W=460, H=220, pL=44, pR=24, pT=14, pB=28;
+  const sx = x => pL + ((x-20)/21)*(W-pL-pR), sy = y => H-pB - (y/4600)*(H-pT-pB);
+  let h = '', top=[], bot=[];
+  for (let g=20;g<=41;g+=0.5){ const r=fmfEfwRef(g); top.push(`${sx(g).toFixed(1)},${sy(r.p90).toFixed(1)}`); bot.unshift(`${sx(g).toFixed(1)},${sy(r.p10).toFixed(1)}`); }
+  h += `<polygon points="${top.concat(bot).join(' ')}" fill="#e8eff8" opacity="0.7"/>`;
+  for (let y=0;y<=4500;y+=1000){ h+=`<line x1="${pL}" y1="${sy(y)}" x2="${W-pR}" y2="${sy(y)}" stroke="#e2e8f0"/><text x="${pL-6}" y="${sy(y)+3}" text-anchor="end" font-size="9.5" fill="#64748b">${y}</text>`; }
+  for (let x=20;x<=40;x+=4){ h+=`<line x1="${sx(x)}" y1="${pT}" x2="${sx(x)}" y2="${H-pB}" stroke="#e2e8f0"/><text x="${sx(x)}" y="${H-10}" text-anchor="middle" font-size="9.5" fill="#64748b">${x}s</text>`; }
+  [{k:'p90',c:'#94a3b8',d:'3,3',l:'p90'},{k:'med',c:'#0b1f3a',d:'',l:'FMF'},{k:'p10',c:'#c09172',d:'4,2',l:'p10'},{k:'p3',c:'#dc2626',d:'2,2',l:'p3'}].forEach(c=>{
+    let pts=[]; for(let g=20;g<=41;g+=0.5) pts.push(`${sx(g).toFixed(1)},${sy(fmfEfwRef(g)[c.k]).toFixed(1)}`);
+    h+=`<polyline fill="none" stroke="${c.c}" stroke-width="${c.k==='med'?2:1.3}" stroke-dasharray="${c.d}" points="${pts.join(' ')}"/>`;
+    h+=`<text x="${sx(41)+3}" y="${sy(fmfEfwRef(41)[c.k])+3}" font-size="8.5" fill="${c.c}" font-weight="700">${c.l}</text>`;
+  });
+  let igPts=[]; for(let g=22;g<=40;g+=0.5) igPts.push(`${sx(g).toFixed(1)},${sy(ig21EfwRef(g).med).toFixed(1)}`);
+  h+=`<polyline fill="none" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5,3" points="${igPts.join(' ')}"/>`;
+  if (gaPt && efwPt && gaPt>=20 && gaPt<=42) {
+    const cx=sx(Math.min(41,gaPt)), cy=sy(Math.min(4600,efwPt));
+    h+=`<circle cx="${cx}" cy="${cy}" r="6.5" fill="#dc2626" opacity="0.22"/><circle cx="${cx}" cy="${cy}" r="4.2" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>`;
+    document.getElementById('chartEfwLabel').textContent = `${efwPt} g @ ${gaPt.toFixed(1)}s`;
+  } else document.getElementById('chartEfwLabel').textContent = '—';
+  svg.innerHTML = h;
+}
+
+function drawCprChart(gaPt, cprPt) {
+  const svg = document.getElementById('svgCpr'), W=460, H=220, pL=40, pR=24, pT=14, pB=28;
+  const sx = x => pL + ((x-20)/21)*(W-pL-pR), sy = y => H-pB - ((y-0.4)/3)*(H-pT-pB);
+  let h = '', top=[], bot=[];
+  for (let g=20;g<=41;g+=0.5){ const r=cprRef(g); top.push(`${sx(g).toFixed(1)},${sy(Math.pow(10,r.logMed+1.64485*r.sdLog)).toFixed(1)}`); bot.unshift(`${sx(g).toFixed(1)},${sy(Math.pow(10,r.logMed-1.64485*r.sdLog)).toFixed(1)}`); }
+  h += `<polygon points="${top.concat(bot).join(' ')}" fill="#e8eff8" opacity="0.7"/>`;
+  for (let y=0.5;y<=3;y+=0.5){ h+=`<line x1="${pL}" y1="${sy(y)}" x2="${W-pR}" y2="${sy(y)}" stroke="#e2e8f0"/><text x="${pL-6}" y="${sy(y)+3}" text-anchor="end" font-size="9.5" fill="#64748b">${y.toFixed(1)}</text>`; }
+  for (let x=20;x<=40;x+=4){ h+=`<line x1="${sx(x)}" y1="${pT}" x2="${sx(x)}" y2="${H-pB}" stroke="#e2e8f0"/><text x="${sx(x)}" y="${H-10}" text-anchor="middle" font-size="9.5" fill="#64748b">${x}s</text>`; }
+  [{m:1.64485,c:'#94a3b8',d:'3,3',l:'p95'},{m:0,c:'#0b1f3a',d:'',l:'p50'},{m:-1.64485,c:'#dc2626',d:'4,2',l:'p5'}].forEach(c=>{
+    let pts=[]; for(let g=20;g<=41;g+=0.5){ const r=cprRef(g); pts.push(`${sx(g).toFixed(1)},${sy(Math.pow(10,r.logMed+c.m*r.sdLog)).toFixed(1)}`); }
+    h+=`<polyline fill="none" stroke="${c.c}" stroke-width="${c.m===0?2:1.4}" stroke-dasharray="${c.d}" points="${pts.join(' ')}"/>`;
+    const rE=cprRef(41); h+=`<text x="${sx(41)+3}" y="${sy(Math.pow(10,rE.logMed+c.m*rE.sdLog))+3}" font-size="8.5" fill="${c.c}" font-weight="700">${c.l}</text>`;
+  });
+  if (gaPt && cprPt && gaPt>=20 && gaPt<=42) {
+    const cx=sx(Math.min(41,gaPt)), cy=sy(Math.max(0.4,Math.min(3.4,cprPt)));
+    h+=`<circle cx="${cx}" cy="${cy}" r="6.5" fill="#dc2626" opacity="0.22"/><circle cx="${cx}" cy="${cy}" r="4.2" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>`;
+    document.getElementById('chartCprLabel').textContent = `ICP ${cprPt.toFixed(2)} @ ${gaPt.toFixed(1)}s`;
+  } else document.getElementById('chartCprLabel').textContent = '—';
+  svg.innerHTML = h;
+}
+
+const FIELD_IDS = ['ptName','ptId','examDate','gaWeeks','gaDays','efw','efwModel','acPct','afi','uaPi','uaFlow','mcaPi','mcaPsv','utaR','utaL','utaMean','dvPi','dvWave'];
+const CHECK_IDS = ['dropQuartiles','cctgAbn'];
+
+function saveState() {
+  const data = { obwActiveSource, obwCurrentEddMs, manualConclusionEdited, conclusion: document.getElementById('conclusionBox').textContent };
+  FIELD_IDS.concat(OBW_FIELDS).forEach(id => { const e = document.getElementById(id); if (e) data[id] = e.value; });
+  CHECK_IDS.forEach(id => data[id] = document.getElementById(id).checked);
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) { document.getElementById('examDate').valueAsDate = new Date(); return; }
+    const data = JSON.parse(raw);
+    FIELD_IDS.concat(OBW_FIELDS).forEach(id => { const e = document.getElementById(id); if (e && data[id]!==undefined) e.value = data[id]; });
+    if (data.obwActiveSource) obwActiveSource = data.obwActiveSource;
+    if (data.obwCurrentEddMs) { obwCurrentEddMs = data.obwCurrentEddMs; highlightObw(obwActiveSource); }
+    CHECK_IDS.forEach(id => { if (data[id]!==undefined) document.getElementById(id).checked = data[id]; });
+    if (data.manualConclusionEdited && data.conclusion) { manualConclusionEdited = true; document.getElementById('conclusionBox').textContent = data.conclusion; }
+  } catch (e) {}
+}
+function resetAll() {
+  manualConclusionEdited = false;
+  FIELD_IDS.concat(OBW_FIELDS).forEach(id => {
+    const e = document.getElementById(id); if (!e) return;
+    if (id==='obwCycle') e.value='28'; else if (id==='obwIvfAge') e.value='5';
+    else if (e.tagName==='SELECT') e.selectedIndex=0; else e.value='';
+  });
+  obwActiveSource='manual'; obwCurrentEddMs=null; highlightObw('manual');
+  ['msT2','msT3','ms37','ms39','msEdd'].forEach(id=>document.getElementById(id).textContent='—');
+  document.getElementById('acogRedateBox').style.display='none';
+  CHECK_IDS.forEach(id=>document.getElementById(id).checked=false);
+  document.getElementById('examDate').valueAsDate = new Date();
+  document.getElementById('conclusionBox').textContent = '';
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  recalculate(); showToast('Nuevo estudio iniciado.');
+}
+function regenerateConclusion() { manualConclusionEdited = false; recalculate(); showToast('Conclusión regenerada.'); }
+function copySummary() {
+  const txt = document.getElementById('conclusionBox').textContent;
+  if (!txt) { showToast('No hay informe para copiar.'); return; }
+  navigator.clipboard.writeText(txt).then(()=>showToast('Informe copiado.')).catch(()=>{
+    const t=document.createElement('textarea'); t.value=txt; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); showToast('Informe copiado.');
+  });
+}
+function printReport(incF) { document.getElementById('sec-formulas').classList.toggle('print-include', !!incF); window.print(); }
+
+FIELD_IDS.forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener('input', () => {
+    if (id==='utaR'||id==='utaL') syncUtaMean();
+    if (id==='examDate' && obwCurrentEddMs!==null) { setEddAndSync(obwCurrentEddMs, obwActiveSource, 'examDate'); return; }
+    if (id==='gaWeeks'||id==='gaDays') { obwActiveSource='manual'; highlightObw('manual'); }
+    recalculate();
+  });
+  el.addEventListener('change', recalculate);
+});
+CHECK_IDS.forEach(id => document.getElementById(id).addEventListener('change', recalculate));
+document.getElementById('conclusionBox').addEventListener('input', () => { manualConclusionEdited = true; saveState(); });
+
+loadState();
+if (obwCurrentEddMs !== null) setEddAndSync(obwCurrentEddMs, obwActiveSource, 'init');
+else recalculate();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{})); }
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault(); deferredPrompt = e;
+  const b = document.getElementById('btnInstallPwa'); if (b) b.style.display = 'block';
+});
+function installPwa() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.finally(() => { deferredPrompt = null; const b = document.getElementById('btnInstallPwa'); if (b) b.style.display = 'none'; });
+}
+</script>
+</body>
+</html>
